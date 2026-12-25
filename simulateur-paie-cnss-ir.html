@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur Salaire Brut Net Maroc : CNSS, AMO & Barème IR</title>
+<meta name="description" content="Calculez gratuitement un salaire brut en net au Maroc selon les taux CNSS, AMO, frais professionnels (35 % / 25 %) et le nouveau barème IR du CGI.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/simulateurs-entreprise-maroc/simulateur-paie-cnss-ir.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:title" content="Simulateur Salaire Brut Net Maroc : CNSS, AMO & Barème IR">
+<meta property="og:description" content="Calculez gratuitement un salaire brut en net au Maroc selon les taux CNSS, AMO, frais professionnels (35 % / 25 %) et le nouveau barème IR du CGI.">
+<meta property="og:url" content="https://mronedev.github.io/simulateurs-entreprise-maroc/simulateur-paie-cnss-ir.html">
+<link rel="stylesheet" href="/simulateurs-entreprise-maroc/assets/maroc.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur Salaire Brut Net Maroc : Calcul CNSS, AMO et Barème IR", "url": "https://mronedev.github.io/simulateurs-entreprise-maroc/simulateur-paie-cnss-ir.html", "inLanguage": "fr-MA", "applicationCategory": "FinanceApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in"><a class="logo" href="/simulateurs-entreprise-maroc/"><span class="crest"></span>Simulateurs Entreprise Maroc</a><nav class="nav"><a href="/simulateurs-entreprise-maroc/index.html">Amende Loi 69-21</a><a href="/simulateurs-entreprise-maroc/simulateur-paie-cnss-ir.html" style="color:#B45309;text-decoration:underline">Paie CNSS & IR</a><a href="/simulateurs-entreprise-maroc/subventions-cri-go-siyaha.html">Primes CRI & Go Siyaha</a><a href="/simulateurs-entreprise-maroc/creation-sarl-checklist.html">Création SARL & MRE</a><a href="https://manisconsulting.ma/devis/" target="_blank" rel="noopener">Étude &amp; Devis 24h ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="chip">PAIE MAROC • CNSS DAMANCOM, AMO &amp; NOUVEAU BARÈME IR DU CGI</span>
+<h1>Simulateur Salaire Brut / Net, CNSS, AMO &amp; Coût Employeur au Maroc</h1>
+<p class="lead">Simulez un bulletin de paie conforme au Code du Travail (Loi n° 65-99) et au nouveau barème de l’Impôt sur le Revenu salarial du CGI (exonération jusqu’à 40 000 MAD nets imposables par an, déduction pour frais professionnels de 35 % ou 25 % et taux supérieur abaissé à 37 %). Retrouvez toutes les règles détaillées sur <a href="https://manisconsulting.ma/gestion-de-la-paie-au-maroc-calcul-cnss-amo-ir/" target="_blank" rel="noopener">le guide complet de calcul CNSS, AMO et IR au Maroc</a>.</p>
+</section>
+
+<section class="g2">
+<div class="box">
+<h2>1. Éléments mensuels du salarié</h2>
+<div class="fld"><label for="brutBase">Salaire de base brut mensuel (MAD)</label><input type="number" id="brutBase" value="8500" min="0" step="100" oninput="calcPaie()"></div>
+<div class="fld">
+<label for="ancRate">Prime légale d’ancienneté (Article 350 Code du Travail)</label>
+<select id="ancRate" onchange="calcPaie()">
+<option value="0" selected>Moins de 2 ans (0 %)</option>
+<option value="5">De 2 à 5 ans (5 %)</option>
+<option value="10">De 5 à 12 ans (10 %)</option>
+<option value="15">De 12 à 20 ans (15 %)</option>
+<option value="20">De 20 à 25 ans (20 %)</option>
+<option value="25">Plus de 25 ans (25 %)</option>
+</select>
+</div>
+<div class="fld">
+<label for="chargesFam">Personnes à charge déclarées (conjoint et enfants, max. 6)</label>
+<select id="chargesFam" onchange="calcPaie()">
+<option value="0" selected>0 personne à charge</option>
+<option value="1">1 personne (41,67 MAD/mois)</option>
+<option value="2">2 personnes (83,33 MAD/mois)</option>
+<option value="3">3 personnes (125,00 MAD/mois)</option>
+<option value="4">4 personnes (166,67 MAD/mois)</option>
+<option value="5">5 personnes (208,33 MAD/mois)</option>
+<option value="6">6 personnes (250,00 MAD/mois)</option>
+</select>
+</div>
+<p style="font-size:13.2px;color:#4B5563;margin-top:8px">Plafond CNSS prestations sociales : 6 000 MAD brut/mois (retenue salariale maximale de 268,80 MAD). L’AMO (2,26 %) s’applique sur le brut global sans plafond.</p>
+</div>
+
+<div class="box">
+<h2 style="margin-top:0">2. Synthèse du bulletin mensuel</h2>
+<div class="res">
+<div style="font-size:13px;font-weight:700;color:#065F46;text-transform:uppercase">Salaire net mensuel à payer</div>
+<div class="big" id="pNet">0 MAD</div>
+<p id="pEmpCost" style="font-size:14px;color:#065F46;margin-top:6px"></p>
+</div>
+<table class="tbl">
+<thead><tr><th>Rubrique de paie</th><th>Montant mensuel</th></tr></thead>
+<tbody>
+<tr><td>Salaire brut global (avec ancienneté)</td><td id="pBrut">-</td></tr>
+<tr><td>Retenue salariale CNSS (4,48 % plafonnée)</td><td id="pCnss">-</td></tr>
+<tr><td>Retenue salariale AMO (2,26 % déplafonnée)</td><td id="pAmo">-</td></tr>
+<tr><td>Abattement frais professionnels (35 % / 25 %)</td><td id="pFp">-</td></tr>
+<tr><td>Impôt sur le Revenu (IR net retenu)</td><td id="pIr">-</td></tr>
+<tr><td>Charges patronales CNSS + AMO + TFP</td><td id="pPat">-</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Externalisation Paie, Gestion Sociale &amp; Comptabilité CGNC</h2>
+<div class="g3">
+<div class="tile">
+<div><h3>BPO Social &amp; Déclarations Damancom</h3><p>Édition des bulletins, télédéclaration mensuelle CNSS Damancom, contrats de travail, solde de tout compte et état 9421.</p></div>
+<div><a href="https://manisconsulting.ma/services/gestion-sociale/" target="_blank" rel="noopener">Pôle Gestion Sociale &amp; Paie →</a><br><a href="https://manisconsulting.ma/pourquoi-la-gestion-des-ressources-humaines-est-importante/" target="_blank" rel="noopener">Structurer les RH en PME →</a><br><a href="https://manisconsulting.ma/evolution-ressources-humaines-maroc-enjeux-perspectives/" target="_blank" rel="noopener">SIRH &amp; conformité sociale →</a></div>
+</div>
+<div class="tile">
+<div><h3>Formation Continue OFPPT (CSF)</h3><p>Récupérez jusqu’à 70 % de vos budgets de formation salariée via les Contrats Spéciaux de Formation financés par la TFP.</p></div>
+<div><a href="https://manisconsulting.ma/limportance-de-la-formation-des-employes/" target="_blank" rel="noopener">Remboursement OFPPT / CSF →</a><br><a href="https://manisconsulting.ma/services/formation/" target="_blank" rel="noopener">Catalogue Formation Entreprise →</a><br><a href="https://manisconsulting.ma/meilleurs-talents/" target="_blank" rel="noopener">Recruter et fidéliser au Maroc →</a></div>
+</div>
+<div class="tile">
+<div><h3>Tenue Comptable &amp; Logiciels Cloud</h3><p>Intégration des écritures de paie au plan comptable marocain CGNC et pilotage financier mensuel.</p></div>
+<div><a href="https://manisconsulting.ma/services/comptabilite/" target="_blank" rel="noopener">Cabinet Comptable Agadir &amp; Maroc →</a><br><a href="https://manisconsulting.ma/avis-sage-business-cloud-comptabilite/" target="_blank" rel="noopener">Avis Sage Business Cloud CGNC →</a><br><a href="https://manisconsulting.ma/les-avantages-de-la-tenue-de-la-comptabilite-au-maroc/" target="_blank" rel="noopener">Règles de tenue comptable →</a></div>
+</div>
+</div>
+</section>
+
+<script>
+function fmt2(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' MAD';}
+function calcPaie(){
+  var base=Math.max(0,parseFloat(document.getElementById('brutBase').value)||0);
+  var anc=(parseFloat(document.getElementById('ancRate').value)||0)/100;
+  var fam=parseInt(document.getElementById('chargesFam').value,10)||0;
+  var brut=base*(1+anc);
+  var cnssSal=Math.min(brut,6000)*0.0448;
+  var amoSal=brut*0.0226;
+  var fpRate=(brut*12<=78000)?0.35:0.25;
+  var fp=Math.min(brut*fpRate,35000/12);
+  var sni=Math.max(0,brut-cnssSal-amoSal-fp);
+  var sniAn=sni*12;
+  var irAn=0;
+  if(sniAn<=40000){irAn=0;}
+  else if(sniAn<=60000){irAn=sniAn*0.10-4000;}
+  else if(sniAn<=80000){irAn=sniAn*0.20-10000;}
+  else if(sniAn<=100000){irAn=sniAn*0.30-18000;}
+  else if(sniAn<=180000){irAn=sniAn*0.34-22000;}
+  else{irAn=sniAn*0.37-27400;}
+  irAn=Math.max(0,irAn-(fam*500));
+  var irM=irAn/12;
+  var net=Math.max(0,brut-cnssSal-amoSal-irM);
+  var patPrest=Math.min(brut,6000)*0.0898;
+  var patAf=brut*0.0640;
+  var patAmo=brut*0.0411;
+  var patTfp=brut*0.0160;
+  var patTot=patPrest+patAf+patAmo+patTfp;
+  document.getElementById('pNet').textContent=fmt2(net);
+  document.getElementById('pEmpCost').textContent='Coût global mensuel employeur : '+fmt2(brut+patTot)+' (charges patronales incluses).';
+  document.getElementById('pBrut').textContent=fmt2(brut);
+  document.getElementById('pCnss').textContent=fmt2(cnssSal);
+  document.getElementById('pAmo').textContent=fmt2(amoSal);
+  document.getElementById('pFp').textContent=fmt2(fp);
+  document.getElementById('pIr').textContent=fmt2(irM);
+  document.getElementById('pPat').textContent=fmt2(patTot);
+}
+calcPaie();
+</script>
+</main>
+<footer>
+<p>Simulateurs Entreprise &amp; Fiscalité Maroc (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Référentiel réglementaire : <a href="https://manisconsulting.ma/" target="_blank" rel="noopener">Cabinet MANIS CONSULTING (Agadir &amp; Maroc)</a> &amp; <a href="https://manisconsulting.ma/services/" target="_blank" rel="noopener">Pôles Comptabilité, Fiscalité &amp; Juridique</a>.</p>
+<p class="ymyl">Avertissement éditorial : ces simulateurs open-source ont une vocation strictement informative et pédagogique fondée sur le CGI, la Loi 69-21 et le Code du Travail marocain. Ils ne remplacent pas une consultation personnalisée auprès d’un cabinet comptable, fiscal ou juridique habilité.</p>
+</footer>
+</body>
+</html>

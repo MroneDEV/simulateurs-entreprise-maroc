@@ -1,0 +1,16 @@
+# Simulateurs Entreprise & Fiscalité Maroc (Open-Source MIT)
+
+> Suite gratuite de simulateurs réglementaires marocains exécutés à 100 % dans le navigateur : calcul des amendes Loi 69-21 (délais de paiement), simulation de bulletin de paie CNSS / AMO / IR selon le CGI, estimation des subventions d’investissement CRI (Loi-Cadre 03-22) et Go Siyaha, et checklist de création de SARL au Maroc.
+
+## Simulateurs en ligne
+- [Simulateur Amende Loi 69-21 Délais de Paiement Maroc](https://mronedev.github.io/simulateurs-entreprise-maroc/)
+- [Simulateur Salaire Brut / Net, CNSS, AMO & Barème IR Maroc](https://mronedev.github.io/simulateurs-entreprise-maroc/simulateur-paie-cnss-ir.html)
+- [Estimateur de Primes d’Investissement CRI & Go Siyaha](https://mronedev.github.io/simulateurs-entreprise-maroc/subventions-cri-go-siyaha.html)
+- [Feuille de Route Constitution SARL / SARL AU & Dossier MRE IGOC](https://mronedev.github.io/simulateurs-entreprise-maroc/creation-sarl-checklist.html)
+
+## Référentiel réglementaire et accompagnement au Maroc
+- [Cabinet MANIS CONSULTING : Comptabilité, Fiscalité, Juridique & Audit](https://manisconsulting.ma/)
+- [Guide Loi 69-21 Délais de Paiement & SIMPL DGI](https://manisconsulting.ma/guide/fr/loi-69-21-delais-paiement/)
+- [Gestion de la Paie au Maroc : CNSS, AMO et Barème IR](https://manisconsulting.ma/gestion-de-la-paie-au-maroc-calcul-cnss-amo-ir/)
+- [Créer une SARL au Maroc : Étapes OMPIC et DirectEntreprise](https://manisconsulting.ma/creer-une-sarl-au-maroc-etapes-frais-directentreprise/)
+- [Subventions d’Investissement Go Siyaha, CRI & Maroc PME](https://manisconsulting.ma/services/subventions-investissement/)

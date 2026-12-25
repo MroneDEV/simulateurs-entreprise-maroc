@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur Amende Loi 69-21 Délais de Paiement au Maroc</title>
+<meta name="description" content="Calculez l’amende Loi 69-21 au Maroc (2,25 % le 1er mois puis +0,85 % par mois de retard) et vérifiez vos obligations trimestrielles SIMPL DGI.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/simulateurs-entreprise-maroc/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:title" content="Simulateur Amende Loi 69-21 Délais de Paiement au Maroc">
+<meta property="og:description" content="Calculez l’amende Loi 69-21 au Maroc (2,25 % le 1er mois puis +0,85 % par mois de retard) et vérifiez vos obligations trimestrielles SIMPL DGI.">
+<meta property="og:url" content="https://mronedev.github.io/simulateurs-entreprise-maroc/">
+<link rel="stylesheet" href="/simulateurs-entreprise-maroc/assets/maroc.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur Amende Loi 69-21 Délais de Paiement au Maroc (SIMPL DGI)", "url": "https://mronedev.github.io/simulateurs-entreprise-maroc/", "inLanguage": "fr-MA", "applicationCategory": "FinanceApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in"><a class="logo" href="/simulateurs-entreprise-maroc/"><span class="crest"></span>Simulateurs Entreprise Maroc</a><nav class="nav"><a href="/simulateurs-entreprise-maroc/index.html" style="color:#B45309;text-decoration:underline">Amende Loi 69-21</a><a href="/simulateurs-entreprise-maroc/simulateur-paie-cnss-ir.html">Paie CNSS & IR</a><a href="/simulateurs-entreprise-maroc/subventions-cri-go-siyaha.html">Primes CRI & Go Siyaha</a><a href="/simulateurs-entreprise-maroc/creation-sarl-checklist.html">Création SARL & MRE</a><a href="https://manisconsulting.ma/devis/" target="_blank" rel="noopener">Étude &amp; Devis 24h ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="chip">LOI N° 69-21 • DÉLAIS DE PAIEMENT &amp; TÉLÉDÉCLARATION SIMPL DGI</span>
+<h1>Simulateur d’Amende Loi 69-21 sur les Délais de Paiement au Maroc</h1>
+<p class="lead">Calculez instantanément l’amende pécuniaire due au Trésor sur vos factures fournisseurs échues (2,25 % le premier mois de retard selon le taux directeur Bank Al-Maghrib, puis + 0,85 % par mois ou fraction de mois supplémentaire) ainsi que le risque lié au non-dépôt trimestriel SIMPL. Consultez le dossier réglementaire complet sur <a href="https://manisconsulting.ma/guide/fr/loi-69-21-delais-paiement/" target="_blank" rel="noopener">le guide Loi 69-21 et déclarations SIMPL</a> et l’accompagnement <a href="https://manisconsulting.ma/services/delais-paiement-loi-69-21/" target="_blank" rel="noopener">conformité trimestrielle Loi 69-21</a>.</p>
+</section>
+
+<section class="g2">
+<div class="box">
+<h2>1. Données de votre entreprise et facture</h2>
+<div class="fld">
+<label for="caTranche">Chiffre d’affaires annuel HT de l’entreprise</label>
+<select id="caTranche" onchange="calc6921()">
+<option value="0">Inférieur ou égal à 2 000 000 MAD HT (Non assujetti)</option>
+<option value="5000" selected>Plus de 2 M à 10 M MAD HT (Assujetti depuis janvier 2025)</option>
+<option value="12500">Plus de 10 M à 50 M MAD HT</option>
+<option value="50000">Plus de 50 M à 250 M MAD HT</option>
+<option value="100000">Plus de 250 M à 500 M MAD HT</option>
+<option value="250000">Supérieur à 500 M MAD HT</option>
+</select>
+</div>
+<div class="fld"><label for="invAmt">Montant TTC des factures payées hors délai ou non réglées (MAD)</label><input type="number" id="invAmt" value="250000" min="0" step="1000" oninput="calc6921()"></div>
+<div class="fld">
+<label for="delaiLegal">Délai légal ou contractuel applicable</label>
+<select id="delaiLegal" onchange="calc6921()">
+<option value="60" selected>60 jours (délai légal par défaut sans convention)</option>
+<option value="120">61 à 120 jours (accord contractuel écrit entre parties)</option>
+<option value="180">Jusqu’à 180 jours (secteurs saisonniers dérogatoires par décret)</option>
+</select>
+</div>
+<div class="fld"><label for="moisRetard">Nombre de mois de dépassement (tout mois entamé compte entier)</label><input type="number" id="moisRetard" value="3" min="0" max="60" oninput="calc6921()"></div>
+<div class="fld"><label for="nbOmitted">Factures en retard non déclarées (pour simuler le risque de contrôle)</label><input type="number" id="nbOmitted" value="0" min="0" max="500" oninput="calc6921()"></div>
+</div>
+
+<div class="box">
+<h2 style="margin-top:0">2. Calcul de la sanction pécuniaire</h2>
+<div class="res">
+<div style="font-size:13px;font-weight:700;color:#065F46;text-transform:uppercase">Amende pécuniaire au profit du Trésor</div>
+<div class="big" id="outPen">0 MAD</div>
+<p id="outRate" style="font-size:14px;color:#065F46;margin-top:6px"></p>
+</div>
+<table class="tbl">
+<thead><tr><th>Poste réglementaire</th><th>Montant estimé</th></tr></thead>
+<tbody>
+<tr><td>Taux cumulé appliqué sur le retard</td><td id="tRate">-</td></tr>
+<tr><td>Amende sur factures en dépassement</td><td id="tInvPen">-</td></tr>
+<tr><td>Sanction en cas de défaut de déclaration SIMPL</td><td id="tNonDepot">-</td></tr>
+</tbody>
+</table>
+<div class="res-warn">
+<strong>Rappel obligatoire « Déclaration Néant » :</strong> même si aucune facture n’est en retard sur le trimestre (T1 avant le 30 avril, T2 avant le 31 juillet, T3 avant le 31 octobre, T4 avant le 31 janvier), le dépôt électronique SIMPL reste obligatoire sous peine de l’amende forfaitaire liée au chiffre d’affaires.
+</div>
+</div>
+</section>
+
+<section>
+<h2>Missions Comptables, Fiscales &amp; Trésorerie B2B au Maroc</h2>
+<div class="g3">
+<div class="tile">
+<div><h3>Audit Balance Fournisseurs &amp; Visa</h3><p>Revue des dates d’émission/livraison, rapprochement bancaire, certification comptable et télédéclaration SIMPL.</p></div>
+<div><a href="https://manisconsulting.ma/services/delais-paiement-loi-69-21/" target="_blank" rel="noopener">Mission Loi 69-21 →</a><br><a href="https://manisconsulting.ma/revisions-des-delais-de-paiement-au-maroc-en-2023-ce-que-vous-devez-connaitre/" target="_blank" rel="noopener">Historique &amp; seuils Loi 69-21 →</a><br><a href="https://manisconsulting.ma/services/revision-comptable/" target="_blank" rel="noopener">Révision &amp; clôture comptable →</a></div>
+</div>
+<div class="tile">
+<div><h3>Facturation Électronique &amp; SIMPL-TVA</h3><p>Conformité Article 145-IX du CGI, relevé de déduction EDI, remboursement de crédit TVA et liasse SIMPL-IS.</p></div>
+<div><a href="https://manisconsulting.ma/services/facturation-electronique/" target="_blank" rel="noopener">Facturation électronique DGI →</a><br><a href="https://manisconsulting.ma/declaration-tva-a-distance/" target="_blank" rel="noopener">Télédéclaration SIMPL-TVA →</a><br><a href="https://manisconsulting.ma/services/fiscalite/" target="_blank" rel="noopener">Conseil fiscal &amp; contrôle DGI →</a></div>
+</div>
+<div class="tile">
+<div><h3>Pilotage du BFR &amp; Devis sur Mesure</h3><p>Optimisation de trésorerie, lignes de financement bancaire et tenue comptable CGNC à Agadir et dans tout le Maroc.</p></div>
+<div><a href="https://manisconsulting.ma/services/finance/" target="_blank" rel="noopener">Finance d’entreprise &amp; BFR →</a><br><a href="https://manisconsulting.ma/impact-revolutionnaire-des-systemes-dinformation-sur-la-fonction-comptable/" target="_blank" rel="noopener">Digitalisation comptable →</a><br><a href="https://manisconsulting.ma/devis/" target="_blank" rel="noopener">Demander un devis sous 24h →</a></div>
+</div>
+</div>
+</section>
+
+<script>
+function fmtMad(n){return Math.round(n).toLocaleString('fr-FR')+' MAD';}
+function calc6921(){
+  var nonDepotBase=parseFloat(document.getElementById('caTranche').value)||0;
+  var amt=Math.max(0,parseFloat(document.getElementById('invAmt').value)||0);
+  var m=Math.max(0,Math.floor(parseFloat(document.getElementById('moisRetard').value)||0));
+  var om=Math.max(0,Math.floor(parseFloat(document.getElementById('nbOmitted').value)||0));
+  if(nonDepotBase===0){
+    document.getElementById('outPen').textContent='0 MAD (CA <= 2 M MAD HT)';
+    document.getElementById('outRate').textContent='Les entreprises dont le chiffre d’affaires annuel n’excède pas 2 millions MAD HT ne sont pas soumises à la télédéclaration Loi 69-21.';
+    document.getElementById('tRate').textContent='0,00 %';
+    document.getElementById('tInvPen').textContent='0 MAD';
+    document.getElementById('tNonDepot').textContent='Non assujetti';
+    return;
+  }
+  var ratePct=m===0?0:(2.25+Math.max(0,m-1)*0.85);
+  var pen=amt*(ratePct/100);
+  var risk=nonDepotBase+(om*5000);
+  document.getElementById('outPen').textContent=fmtMad(pen);
+  document.getElementById('outRate').textContent=m===0?'Aucun mois de dépassement déclaré (dépôt « Néant » requis).' : 'Calcul : 2,25 % (1er mois) + '+Math.max(0,m-1)+' x 0,85 % = '+ratePct.toFixed(2).replace('.',',')+' % sur '+fmtMad(amt)+'.';
+  document.getElementById('tRate').textContent=ratePct.toFixed(2).replace('.',',')+' %';
+  document.getElementById('tInvPen').textContent=fmtMad(pen);
+  document.getElementById('tNonDepot').textContent=fmtMad(risk)+' (forfait CA + factures omises)';
+}
+calc6921();
+</script>
+</main>
+<footer>
+<p>Simulateurs Entreprise &amp; Fiscalité Maroc (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Référentiel réglementaire : <a href="https://manisconsulting.ma/" target="_blank" rel="noopener">Cabinet MANIS CONSULTING (Agadir &amp; Maroc)</a> &amp; <a href="https://manisconsulting.ma/services/" target="_blank" rel="noopener">Pôles Comptabilité, Fiscalité &amp; Juridique</a>.</p>
+<p class="ymyl">Avertissement éditorial : ces simulateurs open-source ont une vocation strictement informative et pédagogique fondée sur le CGI, la Loi 69-21 et le Code du Travail marocain. Ils ne remplacent pas une consultation personnalisée auprès d’un cabinet comptable, fiscal ou juridique habilité.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur Subventions Go Siyaha & Charte CRI au Maroc</title>
+<meta name="description" content="Estimez vos primes publiques d’investissement au Maroc (programme Go Siyaha 30 % à 35 %, Charte CRI Loi 03-22 jusqu’à 30 %) et votre fiscalité IS.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/simulateurs-entreprise-maroc/subventions-cri-go-siyaha.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:title" content="Simulateur Subventions Go Siyaha & Charte CRI au Maroc">
+<meta property="og:description" content="Estimez vos primes publiques d’investissement au Maroc (programme Go Siyaha 30 % à 35 %, Charte CRI Loi 03-22 jusqu’à 30 %) et votre fiscalité IS.">
+<meta property="og:url" content="https://mronedev.github.io/simulateurs-entreprise-maroc/subventions-cri-go-siyaha.html">
+<link rel="stylesheet" href="/simulateurs-entreprise-maroc/assets/maroc.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur Subventions Charte de l’Investissement CRI & Go Siyaha Maroc", "url": "https://mronedev.github.io/simulateurs-entreprise-maroc/subventions-cri-go-siyaha.html", "inLanguage": "fr-MA", "applicationCategory": "BusinessApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in"><a class="logo" href="/simulateurs-entreprise-maroc/"><span class="crest"></span>Simulateurs Entreprise Maroc</a><nav class="nav"><a href="/simulateurs-entreprise-maroc/index.html">Amende Loi 69-21</a><a href="/simulateurs-entreprise-maroc/simulateur-paie-cnss-ir.html">Paie CNSS & IR</a><a href="/simulateurs-entreprise-maroc/subventions-cri-go-siyaha.html" style="color:#B45309;text-decoration:underline">Primes CRI & Go Siyaha</a><a href="/simulateurs-entreprise-maroc/creation-sarl-checklist.html">Création SARL & MRE</a><a href="https://manisconsulting.ma/devis/" target="_blank" rel="noopener">Étude &amp; Devis 24h ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="chip">LOI-CADRE N° 03-22 • CHARTE DE L’INVESTISSEMENT CRI &amp; GO SIYAHA</span>
+<h1>Estimateur de Primes d’Investissement CRI, Go Siyaha &amp; IS au Maroc</h1>
+<p class="lead">Évaluez les primes publiques cumulables pour votre projet d’investissement au Maroc (dispositif principal CRI Loi-Cadre 03-22 jusqu’à 30 % du CAPEX, programme touristique Go Siyaha de 30 % à 35 % et prise en charge de l’assistance technique jusqu’à 90 %). Consultez l’accompagnement <a href="https://manisconsulting.ma/services/subventions-investissement/" target="_blank" rel="noopener">montage de dossiers de subventions Go Siyaha et CRI</a> ainsi que l’analyse <a href="https://manisconsulting.ma/investissement-au-maroc-en-2024-opportunites-et-defis/" target="_blank" rel="noopener">Charte de l’Investissement et primes CRI au Maroc</a>.</p>
+</section>
+
+<section class="g2">
+<div class="box">
+<h2>1. Profil de votre projet d’investissement</h2>
+<div class="fld">
+<label for="prog">Dispositif public ciblé</label>
+<select id="prog" onchange="calcSub()">
+<option value="gosiyaha_anim" selected>Go Siyaha - Création d’animation touristique &amp; loisirs (35 %)</option>
+<option value="gosiyaha_vert">Go Siyaha - Croissance verte &amp; hébergement Loi 80-14 (30 %)</option>
+<option value="cri_complet">Charte CRI - Projet territorial + secteur prioritaire + emploi (jusqu’à 30 %)</option>
+<option value="cri_standard">Charte CRI - Primes communes emploi, genre &amp; durable (15 % à 20 %)</option>
+</select>
+</div>
+<div class="fld"><label for="capex">Montant de l’investissement matériel et aménagement HT (MAD)</label><input type="number" id="capex" value="3000000" min="100000" step="50000" oninput="calcSub()"></div>
+<div class="fld"><label for="conseil">Budget conseil / assistance technique &amp; digitalisation HT (MAD)</label><input type="number" id="conseil" value="120000" min="0" step="10000" oninput="calcSub()"></div>
+<div class="fld"><label for="benef">Résultat fiscal annuel prévisionnel en vitesse de croisière (MAD)</label><input type="number" id="benef" value="600000" min="0" step="20000" oninput="calcSub()"></div>
+</div>
+
+<div class="box">
+<h2 style="margin-top:0">2. Estimation des aides et fiscalité IS</h2>
+<div class="res">
+<div style="font-size:13px;font-weight:700;color:#065F46;text-transform:uppercase">Subvention publique totale estimée</div>
+<div class="big" id="sTotal">0 MAD</div>
+<p id="sRemain" style="font-size:14px;color:#065F46;margin-top:6px"></p>
+</div>
+<table class="tbl">
+<thead><tr><th>Volet financier</th><th>Estimation</th></tr></thead>
+<tbody>
+<tr><td>Prime d’investissement sur CAPEX</td><td id="sCapexPrime">-</td></tr>
+<tr><td>Soutien à l’assistance technique (plafonné)</td><td id="sTechPrime">-</td></tr>
+<tr><td>Impôt sur les Sociétés (IS unifié 20 % &lt; 100 MDH)</td><td id="sIs">-</td></tr>
+<tr><td>Cotisation minimale (36 premiers mois d’activité)</td><td>Exonérée (0 MAD)</td></tr>
+</tbody>
+</table>
+<p style="font-size:13.2px;color:#4B5563;margin-top:12px">L’éligibilité définitive dépend de la validation de votre Business Plan bancable, du ratio emplois stables / CAPEX et de l’instruction par Maroc PME, le CRI régional ou Tamwilcom.</p>
+</div>
+</section>
+
+<section>
+<h2>Études de Projets, Business Plans Sectoriels &amp; Financement</h2>
+<div class="g3">
+<div class="tile">
+<div><h3>Tourisme, Maisons d’Hôtes &amp; Cafés</h3><p>Classement Loi 80-14, montage Go Siyaha, budgets d’ouverture de maisons d’hôtes, cafés et salons de thé au Maroc.</p></div>
+<div><a href="https://manisconsulting.ma/ouvrir-maison-dhotes-agence-voyage-maroc-go-siyaha/" target="_blank" rel="noopener">Maison d’hôtes &amp; Go Siyaha →</a><br><a href="https://manisconsulting.ma/ouvrir-un-projet-de-cafe-au-maroc/" target="_blank" rel="noopener">Budget &amp; ROI Café au Maroc →</a><br><a href="https://manisconsulting.ma/ouvrir-un-salon-de-the-au-maroc-en-2024-conseils-et-strategies/" target="_blank" rel="noopener">Ouvrir un Salon de Thé →</a></div>
+</div>
+<div class="tile">
+<div><h3>Étude de Marché &amp; Dossier Bancaire</h3><p>Prévisionnel financier sur 5 ans, garanties Tamwilcom / Intelaka et présentation devant les comités de crédit.</p></div>
+<div><a href="https://manisconsulting.ma/services/etude-de-projet/" target="_blank" rel="noopener">Étude de projet &amp; Business Plan →</a><br><a href="https://manisconsulting.ma/creer-votre-business-plan-au-maroc-guide-complet/" target="_blank" rel="noopener">Modèle Business Plan bancaire →</a><br><a href="https://manisconsulting.ma/etude-de-marche-au-maroc-methodologie-cout-modele/" target="_blank" rel="noopener">Méthodologie Étude de marché →</a><br><a href="https://manisconsulting.ma/les-cles-de-financement-au-maroc/" target="_blank" rel="noopener">Financement &amp; Tamwilcom →</a></div>
+</div>
+<div class="tile">
+<div><h3>Location Auto, Services &amp; Maroc 2030</h3><p>Cahiers des charges sectoriels, opportunités Souss-Massa / Agadir et grands chantiers nationaux à horizon 2030.</p></div>
+<div><a href="https://manisconsulting.ma/ouvrir-agence-location-voitures-maroc-budget-rentabilite/" target="_blank" rel="noopener">Budget Location de voitures →</a><br><a href="https://manisconsulting.ma/guide/fr/cahier-charges-location-voitures/" target="_blank" rel="noopener">Cahier des charges Transport →</a><br><a href="https://manisconsulting.ma/les-grands-projets-au-maroc/" target="_blank" rel="noopener">Opportunités PME Maroc 2030 →</a><br><a href="https://manisconsulting.ma/forsa/" target="_blank" rel="noopener">Alternatives Intelaka &amp; PME →</a></div>
+</div>
+</div>
+</section>
+
+<script>
+function fmtM(n){return Math.round(n).toLocaleString('fr-FR')+' MAD';}
+function calcSub(){
+  var p=document.getElementById('prog').value;
+  var cap=Math.max(0,parseFloat(document.getElementById('capex').value)||0);
+  var tech=Math.max(0,parseFloat(document.getElementById('conseil').value)||0);
+  var ben=Math.max(0,parseFloat(document.getElementById('benef').value)||0);
+  var rate=0.30;
+  var capCeiling=10000000;
+  var techRate=0;
+  if(p==='gosiyaha_anim'){rate=0.35;capCeiling=10000000;techRate=0.90;}
+  else if(p==='gosiyaha_vert'){rate=0.30;capCeiling=10000000;techRate=0.90;}
+  else if(p==='cri_complet'){rate=0.30;capCeiling=30000000;techRate=0;}
+  else{rate=0.18;capCeiling=30000000;techRate=0;}
+  var primeCap=Math.min(cap,capCeiling)*rate;
+  var primeTech=techRate>0?Math.min(tech*techRate,270000):0;
+  var tot=primeCap+primeTech;
+  var isRate=ben>=100000000?0.35:0.20;
+  var isAmt=ben*isRate;
+  document.getElementById('sTotal').textContent=fmtM(tot);
+  document.getElementById('sRemain').textContent='Besoin net à financer (fonds propres + crédit bancaire) : '+fmtM(Math.max(0,(cap+tech)-tot))+'.';
+  document.getElementById('sCapexPrime').textContent=fmtM(primeCap)+' ('+Math.round(rate*100)+' %)';
+  document.getElementById('sTechPrime').textContent=primeTech>0?(fmtM(primeTech)+' (90 % plafonné)'):'Selon programme Maroc PME';
+  document.getElementById('sIs').textContent=fmtM(isAmt)+'/an ('+Math.round(isRate*100)+' %)';
+}
+calcSub();
+</script>
+</main>
+<footer>
+<p>Simulateurs Entreprise &amp; Fiscalité Maroc (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Référentiel réglementaire : <a href="https://manisconsulting.ma/" target="_blank" rel="noopener">Cabinet MANIS CONSULTING (Agadir &amp; Maroc)</a> &amp; <a href="https://manisconsulting.ma/services/" target="_blank" rel="noopener">Pôles Comptabilité, Fiscalité &amp; Juridique</a>.</p>
+<p class="ymyl">Avertissement éditorial : ces simulateurs open-source ont une vocation strictement informative et pédagogique fondée sur le CGI, la Loi 69-21 et le Code du Travail marocain. Ils ne remplacent pas une consultation personnalisée auprès d’un cabinet comptable, fiscal ou juridique habilité.</p>
+</footer>
+</body>
+</html>
